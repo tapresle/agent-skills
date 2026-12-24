@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240" role="img" aria-labelledby="title"><title id="title">Glyph, a mole in a field hat peeking over a ledge</title>
+<g stroke="#30232a" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#785047" d="M44 193Q39 165 48 131C59 83 94 75 120 75S184 86 193 131Q201 166 196 193Z"/>
+<path fill="#ffdaa6" stroke="none" d="M73 190C76 154 105 139 120 139S165 155 167 190Z"/>
+<g fill="#30232a" stroke="none"><ellipse cx="86" cy="139" rx="6" ry="8"/><ellipse cx="154" cy="139" rx="6" ry="8"/></g>
+<path fill="none" stroke-width="3.6" d="M120 156v5q-7 9-14 2m14-2q7 9 14 2"/>
+<path fill="#ef8976" stroke-width="4" d="M106 148C106 139 134 139 134 148Q133 157 120 158Q107 157 106 148Z"/>
+<g transform="rotate(-7 120 97)">
+<path fill="#edb86d" d="M53 91Q62 31 86 30Q97 29 114 34Q122 36 136 31Q172 17 187 91Z"/>
+<path fill="#377e76" d="M58 70Q120 59 182 70L188 94H52Z"/>
+<path fill="#edb86d" d="M16 105Q16 86 105 83Q211 81 224 102Q231 118 196 113Q122 103 45 114Q16 118 16 105Z"/>
+<circle cx="148" cy="76" r="17" fill="#ffe4b3" stroke-width="4"/>
+<path fill="none" stroke-width="3.3" d="m144 71-5 5 5 5m8-10 5 5-5 5"/>
+</g>
+<path d="M22 194h196"/>
+<g id="paw"><path fill="#c6805c" d="M38 193C37 164 85 161 91 192Q91 206 78 203Q69 210 60 204Q46 209 45 200Q38 200 38 193Z"/><path fill="none" stroke-width="4" d="m60 203-1-12m19 11-3-12"/></g>
+<use href="#paw" transform="translate(240 0) scale(-1 1)"/>
+</g></svg>

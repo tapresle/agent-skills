@@ -1,0 +1,89 @@
+<p align="center">
+  <img src="assets/glyph.svg" alt="Glyph, a mole in a field hat, looks over a ledge" width="220">
+</p>
+
+<h1 align="center">DigGlyph</h1>
+
+<p align="center"><strong>Dig deeper than the diff.</strong></p>
+
+A diff shows you which lines changed. It does not show you what the change means, or what it breaks three files away.
+
+Meet Glyph. Give this mole a branch, and it digs through the code, the tests, and the ticket. It comes back with what it found, and you decide what to do with it.
+
+## What you get
+
+- 🧭 **The intent:** what the change makes the software do, in plain words.
+- 🎫 **The ticket check:** what matches the ticket, what is missing, and what is extra.
+- 🔎 **Issues with evidence:** each one is reproduced with a test, traced through the code, or marked as suspected.
+- 🗺️ **A review guide:** where to start, which files to read next, and what to check in each one.
+
+No issues is a good result too. Glyph never tells you to approve or reject a change. That part is yours.
+
+## Try it
+
+**1. Install the skill.** Clone the repository, then link the skill into the skills folder of your agent. This example is for Claude Code:
+
+```bash
+git clone https://github.com/tapresle/agent-skills.git
+cd agent-skills
+mkdir -p ~/.claude/skills
+ln -sn "$PWD/skills/digglyph-dig" ~/.claude/skills/digglyph-dig
+```
+
+**2. Start your agent** in the repository that you want to review.
+
+**3. Name a branch:**
+
+```text
+/digglyph-dig feature/SHOP-12-search
+```
+
+That is all you need. To choose the target branch or the ticket yourself, say so:
+
+```text
+/digglyph-dig feature/search into release/2.0, the ticket is SHOP-12
+```
+
+## A small example
+
+A ticket asks for a customer directory that shows only active customers. It also says that order history exports stay the same. The diff looks small: four files, with one changed word in a shared function. All tests pass.
+
+Glyph digs, and part of the report can look like this:
+
+> **Intent:** The directory shows only active customers.
+>
+> | Requirement | Result |
+> | --- | --- |
+> | Show only active customers by default | Match |
+> | Let staff include inactive customers | Missing |
+> | Keep order history exports the same | Broken |
+>
+> **Issue, reproduced:** The history export loses the orders of inactive customers. `src/exports/history.js` uses the same shared function. A test for this passes before the change and fails after it.
+>
+> **Start here:** `src/customers/listCustomers.js`. Check each caller of this function.
+
+The example is short and comes from one of the [test repositories](evals/README.md) of the skill.
+
+## Before you use it
+
+- **It runs code.** Glyph can run the tests of the project in a temporary copy. The copy is not a sandbox, so use the skill only in projects that you trust. It is told to ask first when the author of a change is unknown.
+- **Your source goes to the model provider of your agent.** Make sure that you can send it there.
+- **It leaves your work alone.** Glyph is told never to edit, fetch, or switch branches in your repository.
+
+## Good to know
+
+**What do I need?** Git 2.45 or later, and an agent that supports skills. The branches must already be on your computer. When one is missing, Glyph gives you the command to fetch it.
+
+**How does it find the target branch?** It uses the default branch of `origin`. When that is unclear, it asks.
+
+**How does it find the ticket?** It looks for a key such as `SHOP-12`, or an issue number, in the branch name. Your agent needs access to the tracker. You can also paste the text of the ticket, or work without one.
+
+**Which agents does it work with?** The instructions are for any agent, but the tests ran only with Claude Code. Two settings in `SKILL.md`, `argument-hint` and `disable-model-invocation`, are for Claude Code. Another agent can ignore them, and can then start the skill without a direct request.
+
+**Can it be wrong?** Yes. Results can differ between runs, so each issue shows its evidence for you to check.
+
+## Dig into the details
+
+- [The skill](SKILL.md): the instructions that your agent follows.
+- [The tests](evals/README.md): how the skill is tested, and the results so far.
+- [The decisions](../../docs/decisions/features/digglyph-dig.md): why Glyph works this way.
