@@ -5,7 +5,7 @@ This repository holds agent skills. Each skill is a folder that an AI agent can 
 ## Layout
 
 - `skills/<name>/SKILL.md`: the instructions that the agent loads. The folder name and the `name` field are the same.
-- `skills/<name>/README.md`: the page for people. It says what the skill does, how to install it, and what to know before use.
+- `skills/<name>/README.md`: the page for people. It says what the skill does, how to install it with any agent, and what to know before use. It includes a prompt that asks an agent to install the skill.
 - `skills/<name>/assets/`: images for the README.
 - `skills/<name>/evals/`: the test guide and the test scripts.
 - `docs/decisions/`: why each skill works as it does.

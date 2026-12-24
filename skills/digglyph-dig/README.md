@@ -19,24 +19,52 @@ Meet Glyph. Give this mole a branch, and it digs through the code, the tests, an
 
 No issues is a good result too. Glyph never tells you to approve or reject a change. That part is yours.
 
-## Try it
+## Install it
 
-**1. Install the skill.** Clone the repository, then link the skill into the skills folder of your agent. This example is for Claude Code:
+### Ask your agent
 
-```bash
-git clone https://github.com/tapresle/agent-skills.git
-cd agent-skills
-mkdir -p ~/.claude/skills
-ln -sn "$PWD/skills/digglyph-dig" ~/.claude/skills/digglyph-dig
+Copy this prompt into your agent:
+
+```text
+Install the DigGlyph skill from https://github.com/tapresle/agent-skills for me.
+
+1. Ask me where to keep the repository, then clone it there.
+2. Link the folder skills/digglyph-dig into your personal skills folder. If you
+   do not know where that folder is, ask me. If you cannot use a link, copy the
+   folder.
+3. If a skill named digglyph-dig is already there, ask me before you replace it.
+4. Tell me where you installed the skill and how to start it.
+
+Do not run the skill yet.
 ```
 
-**2. Start your agent** in the repository that you want to review.
+### Install it yourself
 
-**3. Name a branch:**
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/tapresle/agent-skills.git
+   cd agent-skills
+   ```
+
+2. Find the skills folder of your agent in its documentation. Put its path in the first line, then run both lines:
+
+   ```bash
+   SKILLS_FOLDER="/path/to/your/skills"
+   ln -sn "$PWD/skills/digglyph-dig" "$SKILLS_FOLDER/digglyph-dig"
+   ```
+
+You can also copy the folder `skills/digglyph-dig` instead of a link. With a link, `git pull` updates the skill.
+
+## Try it
+
+Start your agent in the repository that you want to review, and name a branch:
 
 ```text
 /digglyph-dig feature/SHOP-12-search
 ```
+
+If your agent does not use slash commands, ask it to use the DigGlyph skill on that branch.
 
 That is all you need. To choose the target branch or the ticket yourself, say so:
 
