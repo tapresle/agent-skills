@@ -5,7 +5,7 @@ This repository holds agent skills. Each skill is a folder that an AI agent can 
 ## Layout
 
 - `skills/<name>/SKILL.md`: the instructions that the agent loads. The folder name and the `name` field are the same.
-- `skills/<name>/README.md`: the page for people. It says what the skill does, how to install it, and what to know before use.
+- `skills/<name>/README.md`: the page for people. It says what the skill does, how to install it with any agent, and what to know before use. It includes a prompt that asks an agent to install the skill.
 - `skills/<name>/assets/`: images for the README.
 - `skills/<name>/evals/`: the test guide and the test scripts.
 - `docs/decisions/`: why each skill works as it does.
@@ -33,7 +33,7 @@ Ask before you add a dependency, delete files or data, or widen what a skill can
 
 ## Tools
 
-You need Git 2.45 or later. The repository has no packages, no build, and no lint command. Scripts are shell scripts that need only Git and standard command-line tools.
+The repository has no packages, no build, and no lint command. Scripts are shell scripts that need only standard command-line tools. When a skill needs more, its README says so.
 
 ## Test a skill
 
@@ -51,7 +51,7 @@ Cover the cases that work and the cases that must fail. Never weaken a test to g
 
 ## Decision records
 
-Each skill has one file in `docs/decisions/features/`. Its parts are in this order. Omit an empty part.
+A skill with decisions has one file in `docs/decisions/features/`. Its parts are in this order. Omit an empty part.
 
 1. `## Notes`: explain current code that is not obvious. Name the file and the function. Update the note with the code.
 2. `## Decisions`: give each decision a `###` heading that names the question, not the answer. State the decision, the options, and why. Edit the entry in place when the decision changes. Do not change its heading, because links use it.
