@@ -57,7 +57,7 @@ Git is the source of truth for its own data. The work on the application also sh
 
 - Git can start programs that the configuration of a repository names, for example with `core.fsmonitor`, external diffs, and text conversion. The options `-c core.fsmonitor=false`, `--no-ext-diff`, and `--no-textconv` stop these.
 - A command such as `git status` can refresh the index. `GIT_OPTIONAL_LOCKS=0` stops that.
-- A partial clone can fetch missing objects from the network. `GIT_NO_LAZY_FETCH=1` stops that.
+- A partial clone can fetch missing objects from the network. `GIT_NO_LAZY_FETCH=1` stops that. This is why the skill needs Git 2.45 or later. An older version ignores the variable without an error, and can then fetch.
 - Git reads `.gitattributes` from the checkout, also when it compares two commits. A local edit can hide a committed change as binary. `--text` stops that.
 
 ### Target and ticket of a review

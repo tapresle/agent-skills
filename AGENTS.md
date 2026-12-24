@@ -33,7 +33,7 @@ Ask before you add a dependency, delete files or data, or widen what a skill can
 
 ## Tools
 
-You need Git 2.45 or later. The repository has no packages, no build, and no lint command. Scripts are shell scripts that need only Git and standard command-line tools.
+The repository has no packages, no build, and no lint command. Scripts are shell scripts that need only standard command-line tools. When a skill needs more, its README says so.
 
 ## Test a skill
 
