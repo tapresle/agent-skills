@@ -11,3 +11,7 @@ Open a skill to see how to install it, how to use it, and what it can run, read,
 ## Work on the skills
 
 Start with the [project guide](AGENTS.md). The [decision records](docs/decisions/features/) explain why each skill works as it does.
+
+## License
+
+The skills are available under the [MIT License](LICENSE).
