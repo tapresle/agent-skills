@@ -13,7 +13,7 @@ DigGlyph is an agent skill. It states the intent of a change, compares it with t
 
 #### Why
 
-The application did not give the developer what they wanted from a review. The explanation of a change matters more than offline use and repeatable results. The earlier DigGlyph repository keeps the application, in case the skill needs its analyzers later.
+The application did not give the developer what they wanted from a review. The explanation of a change matters more than offline use and repeatable results. The earlier DigGlyph repository, which is private, keeps the application, in case the skill needs its analyzers later.
 
 ### Source sent to the model provider
 

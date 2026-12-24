@@ -51,7 +51,7 @@ Cover the cases that work and the cases that must fail. Never weaken a test to g
 
 ## Decision records
 
-Each skill has one file in `docs/decisions/features/`. Its parts are in this order. Omit an empty part.
+A skill with decisions has one file in `docs/decisions/features/`. Its parts are in this order. Omit an empty part.
 
 1. `## Notes`: explain current code that is not obvious. Name the file and the function. Update the note with the code.
 2. `## Decisions`: give each decision a `###` heading that names the question, not the answer. State the decision, the options, and why. Edit the entry in place when the decision changes. Do not change its heading, because links use it.

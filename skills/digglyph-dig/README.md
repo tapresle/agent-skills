@@ -46,7 +46,7 @@ That is all you need. To choose the target branch or the ticket yourself, say so
 
 ## A small example
 
-A ticket asks for a customer directory that shows only active customers. It also says that order history exports stay the same. The diff looks small: four files, with one changed word in a shared function. All tests pass.
+A ticket asks for a customer directory that shows only active customers. It also says that order history exports stay the same. The diff looks small: four files, with one changed word in a shared function and a new page size. All tests pass.
 
 Glyph digs, and part of the report can look like this:
 
@@ -57,6 +57,7 @@ Glyph digs, and part of the report can look like this:
 > | Show only active customers by default | Match |
 > | Let staff include inactive customers | Missing |
 > | Keep order history exports the same | Broken |
+> | Not in the ticket: the page size drops from 50 to 25 | Extra |
 >
 > **Issue, reproduced:** The history export loses the orders of inactive customers. `src/exports/history.js` uses the same shared function. A test for this passes before the change and fails after it.
 >
@@ -66,7 +67,7 @@ The example is short and comes from one of the [test repositories](evals/README.
 
 ## Before you use it
 
-- **It runs code.** Glyph can run the tests of the project in a temporary copy. The copy is not a sandbox, so use the skill only in projects that you trust. It is told to ask first when the author of a change is unknown.
+- **It runs code.** Glyph can install the packages of the project and run its tests in a temporary copy. The copy is not a sandbox, so use the skill only in projects that you trust. It is told to ask first when the author of a change is unknown.
 - **Your source goes to the model provider of your agent.** Make sure that you can send it there.
 - **It leaves your work alone.** Glyph is told never to edit, fetch, or switch branches in your repository.
 
@@ -74,7 +75,7 @@ The example is short and comes from one of the [test repositories](evals/README.
 
 **What do I need?** Git 2.45 or later, and an agent that supports skills. The branches must already be on your computer. When one is missing, Glyph gives you the command to fetch it.
 
-**How does it find the target branch?** It uses the default branch of `origin`. When that is unclear, it asks.
+**How does it find the target branch?** It uses the default branch of `origin`. Without one, it uses `main` or `master`, if only one of them exists. Otherwise, it asks.
 
 **How does it find the ticket?** It looks for a key such as `SHOP-12`, or an issue number, in the branch name. Your agent needs access to the tracker. You can also paste the text of the ticket, or work without one.
 
@@ -86,4 +87,4 @@ The example is short and comes from one of the [test repositories](evals/README.
 
 - [The skill](SKILL.md): the instructions that your agent follows.
 - [The tests](evals/README.md): how the skill is tested, and the results so far.
-- [The decisions](../../docs/decisions/features/digglyph-dig.md): why Glyph works this way.
+- [The decisions](https://github.com/tapresle/agent-skills/blob/main/docs/decisions/features/digglyph-dig.md): why Glyph works this way.
